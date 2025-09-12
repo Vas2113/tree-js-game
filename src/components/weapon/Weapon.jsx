@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { WeaponModel } from '@/components/weaponModel/WeaponModel';
-import { useRef, useState, useEffect } from 'react';
-import { Easing, Tween } from '@tweenjs/tween.js';
+import { WeaponModel } from '../weaponModel/WeaponModel';
+import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { Easing, Group, Tween } from '@tweenjs/tween.js';
 
 export const Weapon = (props) => {
-  const [isShooting, setIsShooting] = useState(false);
   const [recoilAnimation, setRecoilAnimation] = useState(null);
   const [recoilBackAnimation, setRecoilBackAnimation] = useState(null);
+  const [isShooting, setIsShooting] = useState(false);
   const weaponRef = useRef();
-
+  const tweenGroup = new Group();
   const recoilAmount = 0.03;
   const recoilDuration = 100;
   const easing = Easing.Quadratic.Out;
@@ -33,8 +33,8 @@ export const Weapon = (props) => {
   };
 
   const generateNewPositionOfRecoil = (currentPosition) => {
-    const recoilOffser = generateRecoilOffset();
-    return currentPosition.clone().add(recoilOffser);
+    const recoilOffset = generateRecoilOffset();
+    return currentPosition.clone().add(recoilOffset);
   };
 
   const initRecoilAnimation = () => {
@@ -75,6 +75,8 @@ export const Weapon = (props) => {
   }, [isShooting]);
 
   useFrame(() => {
+    tweenGroup.update();
+
     if (isShooting) {
       startShooting();
     }
@@ -82,7 +84,6 @@ export const Weapon = (props) => {
 
   return (
     <group {...props}>
-      <WeaponModel />
       <group ref={weaponRef}>
         <WeaponModel />
       </group>
