@@ -43,14 +43,14 @@ export const Weapon = (props) => {
     const initialPosition = new THREE.Vector3(0, 0, 0);
     const newPosition = generateNewPositionOfRecoil(currentPosition);
 
-    const twRecoilAnimation = new Tween(currentPosition)
+    const twRecoilAnimation = new Tween(currentPosition, tweenGroup)
       .to(newPosition, recoilDuration)
       .easing(easing)
       .onUpdate(() => {
         weaponRef.current.position.copy(currentPosition);
       });
 
-    const twRecoilBackAnimation = new Tween(currentPosition)
+    const twRecoilBackAnimation = new Tween(currentPosition, tweenGroup)
       .to(initialPosition, recoilDuration)
       .easing(easing)
       .onUpdate(() => {
