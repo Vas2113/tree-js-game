@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Easing, Group, Tween } from '@tweenjs/tween.js';
 
+const tweenGroup = new Group();
+const recoilAmount = 0.03;
+const recoilDuration = 100;
+
 export const Weapon = (props) => {
   const [recoilAnimation, setRecoilAnimation] = useState(null);
   const [recoilBackAnimation, setRecoilBackAnimation] = useState(null);
   const [isShooting, setIsShooting] = useState(false);
   const weaponRef = useRef();
-  const tweenGroup = new Group();
-  const recoilAmount = 0.03;
-  const recoilDuration = 100;
   const easing = Easing.Quadratic.Out;
 
   useEffect(() => {
